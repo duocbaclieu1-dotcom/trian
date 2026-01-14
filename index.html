@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --arsenal-red: #DB0007;
+            --mien-pink: #ffafbd;
+            --glass: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: transparent;
+            font-family: 'Lexend', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Trang trí nền (Floaters) */
+        .background-floaters {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floater {
+            position: absolute;
+            opacity: 0.15;
+            animation: floatAnim 10s infinite linear;
+        }
+
+        @keyframes floatAnim {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-10vh) rotate(360deg); }
+        }
+
+        /* Container chính */
+        .gratitude-container {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 320px;
+            max-width: 420px;
+            background: var(--glass);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.3s ease;
+            border: 2px solid transparent;
+            z-index: 2;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+        .card-phi { border-color: var(--arsenal-red); }
+        .card-phi .header-accent { background: var(--arsenal-red); color: white; }
+        .card-mien { border-color: #f093fb; }
+        .card-mien .header-accent { background: linear-gradient(90deg, #f093fb, #f5576c); color: white; }
+
+        /* Slider */
+        .slider-box {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slides {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            animation: slideAuto 12s infinite ease-in-out;
+        }
+
+        .slides img {
+            width: 33.33%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes slideAuto {
+            0%, 30% { transform: translateX(0); }
+            35%, 65% { transform: translateX(-33.33%); }
+            70%, 100% { transform: translateX(-66.66%); }
+        }
+
+        .content { padding: 20px; text-align: center; }
+        .header-accent {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        h2 { margin: 0; color: #333; font-size: 1.6rem; }
+        .phi-title { color: var(--arsenal-red); }
+        .mien-title { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: #d63384; }
+
+        .tags { display: flex; justify-content: center; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+        .tag { background: #f0f2f5; padding: 4px 10px; border-radius: 10px; font-size: 0.85rem; color: #555; }
+        .message { font-size: 0.95rem; line-height: 1.6; color: #444; margin-top: 15px; font-style: italic; }
+
+        .physics-badge {
+            position: absolute; top: 10px; right: 10px;
+            background: rgba(255,255,255,0.8);
+            padding: 5px; border-radius: 50%; z-index: 10;
+            font-size: 1.2rem; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .arsenal-badge {
+            position: absolute; top: 10px; left: 10px;
+            z-index: 10; width: 40px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        /* Nút tương tác siêu cấp */
+        .celebrate-btn {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, var(--arsenal-red), #f5576c);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(219, 0, 7, 0.3);
+            transition: all 0.3s ease;
+            z-index: 100;
+            margin-top: 20px;
+        }
+
+        .celebrate-btn:hover {
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: 0 15px 30px rgba(219, 0, 7, 0.5);
+        }
+
+        .celebrate-btn:active { transform: scale(0.9); }
+
+        /* Particle (Icon bay khi bấm nút) */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 2rem;
+            user-select: none;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="background-floaters" id="bgFloaters"></div>
+
+<div class="gratitude-container">
+    <div class="card card-phi">
+        <div class="physics-badge">⚛️</div>
+        <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" class="arsenal-badge" alt="Arsenal">
+        <div class="slider-box">
+            <div class="slides">
+                <img src="https://scontent.fsgn12-1.fna.fbcdn.net/v/t1.15752-9/612837932_899955162573052_3041959840669278137_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=9f807c&_nc_ohc=P-uhYzA4Na0Q7kNvwFeOcVt&_nc_oc=AdmoLod4Gzcf3vXrpWgTFacHdqFDCzMLF7_QHfZxOfxw3HVlApB7qTXxOlJswjBxrpM&_nc_zt=23&_nc_ht=scontent.fsgn12-1.fna&oh=03_Q7cD4QEFCXBPdO3xwlItys7n-6TWj3J6abZDD8EYIUhD8kobGA&oe=698F17C5" alt="">
+                <img src="https://scontent.fsgn6-1.fna.fbcdn.net/v/t1.15752-9/610810484_1226476662753424_159011453249479730_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=9f807c&_nc_ohc=fSVpmyaV4QwQ7kNvwFwg7e-&_nc_oc=AdmD03gpbrcYuIF522-74neIfWVYt2R3M9oqFpfL3ziTu4Qj0VsveFwtcarvYO8K_hk&_nc_zt=23&_nc_ht=scontent.fsgn6-1.fna&oh=03_Q7QH_dMflFqOzpHEzktwn7i6yneKD2AU8y3S0A8FxK-ie1w&oe=698F3F36" alt="">
+                <img src="https://scontent.fsgn12-1.fna.fbcdn.net/v/t1.15752-9/614223501_1929270064693102_7612616232506469974_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=9f807c&_nc_ohc=JZkDFJjnSxUQ7kNvwGmpe98&_nc_oc=AdnVH_PdaFpNswDVb27-9DmD6aDBZAG_fNr5apeum_-gUvYmIAtzdtsBkeW5M2OGa88&_nc_zt=23&_nc_ht=scontent.fsgn12-1.fna&oh=03_Q7cD4QHpphdg-ZRCCJBI2mYtwgD26EW0N5hjU2iLtW4j2iTkuA&oe=698F25DB" alt="">
+            </div>
+        </div>
+        <div class="content">
+            <div class="header-accent">Gooner Enthusiast</div>
+            <h2 class="phi-title">Thầy Trương Hồng Phi</h2>
+            <div class="tags">
+                <span class="tag">#Tận_tâm</span>
+                <span class="tag">#Vui_tính</span>
+                <span class="tag">#Nhiệt_huyết</span>
+            </div>
+            <p class="message">"Thầy truyền lửa nhiệt huyết của một Pháo Thủ đích thực!"</p>
+        </div>
+    </div>
+
+    <div class="card card-mien">
+        <div class="physics-badge">✨</div>
+        <div class="slider-box">
+            <div class="slides">
+                <img src="https://scontent.fsgn6-1.fna.fbcdn.net/v/t1.15752-9/612822273_2196920164469273_960070267813840769_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=9f807c&_nc_ohc=YkuWTw9q9f4Q7kNvwFgCLLF&_nc_oc=AdnH8tqSu33Aetfr_GgD7RO6p_9uiWO8arsymcJzLnTpWWEr7FYveIxRQ7o7uzcIhxA&_nc_zt=23&_nc_ht=scontent.fsgn6-1.fna&oh=03_Q7cD4QG_5QZopYAq4CakfJ19-OdvUL9mAZQlIobYSGS8xCIkGw&oe=698F20E4" alt="">
+                <img src="https://scontent.fsgn12-1.fna.fbcdn.net/v/t1.15752-9/614922820_671248869316300_7418066652903557432_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=9f807c&_nc_ohc=EJaMhjDYRPEQ7kNvwFqdoDY&_nc_oc=AdlFWbH_-wswzOHep94X9KNwuAuFO91vAJT_yyAEVn9OfwRiNdTtdk-FQQgbwQcB-H8&_nc_zt=23&_nc_ht=scontent.fsgn12-1.fna&oh=03_Q7cD4QFzWccznh20KYmUfE_8p3Y9tA-5sUCmet2mvPeG5cBGTw&oe=698F198C" alt="">
+                <img src="https://scontent.fsgn6-1.fna.fbcdn.net/v/t1.15752-9/611880836_26185424857729651_6889336360894481286_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=9f807c&_nc_ohc=8HUEZuYIyecQ7kNvwG_MURN&_nc_oc=AdmXK_JOjXKSKjBn_C0S2Tl7ihN63BUSsrFF6x7ojmjtlPa9A8GBfVqIdNTlpmNB-8w&_nc_zt=23&_nc_ht=scontent.fsgn6-1.fna&oh=03_Q7cD4QHHk9elRquwNqOnqrUPaIZM7JUvH-BNMfzCmQ4ja6gg5Q&oe=698F3A62" alt="">
+            </div>
+        </div>
+        <div class="content">
+            <div class="header-accent">Graceful Mentor</div>
+            <h2 class="mien-title">Cô Võ Thị Hồng Miễn</h2>
+            <div class="tags">
+                <span class="tag">#Xinh_đẹp</span>
+                <span class="tag">#Tận_tuỵ</span>
+                <span class="tag">#Gần_gũi</span>
+            </div>
+            <p class="message">"Người cô dịu dàng dìu dắt chúng em dưới mái trường chuyên Bạc Liêu."</p>
+        </div>
+    </div>
+</div>
+
+<button class="celebrate-btn" onclick="celebrate()">Bấm để gửi lời Tri Ân! ❤️</button>
+
+<script>
+    // 1. Tạo các floater trang trí nền
+    const bg = document.getElementById('bgFloaters');
+    const icons = ['⚛️', '⚽', '💡', '⭐', '🧪', '❤️', '💯'];
+    
+    for (let i = 0; i < 15; i++) {
+        const div = document.createElement('div');
+        div.className = 'floater';
+        div.textContent = icons[Math.floor(Math.random() * icons.length)];
+        div.style.left = Math.random() * 100 + 'vw';
+        div.style.fontSize = (Math.random() * 20 + 20) + 'px';
+        div.style.animationDuration = (Math.random() * 5 + 7) + 's';
+        div.style.animationDelay = (Math.random() * 5) + 's';
+        bg.appendChild(div);
+    }
+
+    // 2. Hiệu ứng bùng nổ khi bấm nút
+    function celebrate() {
+        const particles = ['💯', '⭐', '⚛️', '⚽', '❤️', '✨', '🔥', '🎓'];
+        const count = 50; // Số lượng icon bay ra
+
+        for (let i = 0; i < count; i++) {
+            setTimeout(() => {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.textContent = particles[Math.floor(Math.random() * particles.length)];
+                
+                // Vị trí xuất hiện (giữa màn hình)
+                p.style.left = '50vw';
+                p.style.top = '80vh';
+                
+                document.body.appendChild(p);
+
+                // Hướng bay ngẫu nhiên
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 10 + 5;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity - 10; // Bay lên trên nhiều hơn
+
+                let posX = window.innerWidth / 2;
+                let posY = window.innerHeight * 0.8;
+                let opacity = 1;
+
+                const move = () => {
+                    posX += vx;
+                    posY += vy;
+                    opacity -= 0.01;
+                    
+                    p.style.transform = `translate(${posX - window.innerWidth/2}px, ${posY - window.innerHeight*0.8}px) rotate(${posX}deg)`;
+                    p.style.opacity = opacity;
+
+                    if (opacity > 0) {
+                        requestAnimationFrame(move);
+                    } else {
+                        p.remove();
+                    }
+                };
+                move();
+            }, i * 20); // Tạo hiệu ứng bắn liên tục
+        }
+    }
+</script>
+
+</body>
+</html>
